@@ -12,11 +12,36 @@ import uuid
 from datetime import datetime, timezone
 import aiofiles
 
-# Import custom modules
-from ssh_manager import ssh_manager
-from ollama_client import ollama_client
-from rag_engine import rag_engine
-from document_processor import document_processor
+# Import custom modules (temporarily disabled for disk space)
+# from ssh_manager import ssh_manager
+# from ollama_client import ollama_client
+# from rag_engine import rag_engine
+# from document_processor import document_processor
+
+# Placeholder implementations
+class PlaceholderSSH:
+    async def connect(self, *args, **kwargs): return False
+    async def execute_command(self, *args, **kwargs): return {"success": False, "error": "SSH module not loaded"}
+    async def discover_hardware(self, *args, **kwargs): return {}
+    def disconnect(self, *args, **kwargs): pass
+
+class PlaceholderOllama:
+    async def generate(self, *args, **kwargs): return "Ollama not configured yet. Please install: bash /app/scripts/install_ollama.sh"
+    async def check_status(self): return False
+    async def list_models(self): return []
+
+class PlaceholderRAG:
+    async def add_document(self, *args, **kwargs): return True
+    async def search(self, *args, **kwargs): return []
+    async def get_stats(self): return {"total_chunks": 0, "collection_name": "Not loaded"}
+
+class PlaceholderDoc:
+    async def process_document(self, *args, **kwargs): return "Document processing not available"
+
+ssh_manager = PlaceholderSSH()
+ollama_client = PlaceholderOllama()
+rag_engine = PlaceholderRAG()
+document_processor = PlaceholderDoc()
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
