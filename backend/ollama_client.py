@@ -1,12 +1,13 @@
 import aiohttp
 import logging
 from typing import Dict, List, Optional
+import os
 
 logger = logging.getLogger(__name__)
 
 class OllamaClient:
-    def __init__(self, base_url: str = "http://localhost:11434"):
-        self.base_url = base_url
+    def __init__(self, base_url: str = None):
+        self.base_url = base_url or os.environ.get('OLLAMA_BASE_URL', 'http://localhost:11434')
         self.model = "llama3.1:8b"
     
     async def generate(self, prompt: str, system_prompt: Optional[str] = None, context: Optional[List[str]] = None) -> str:
