@@ -1,0 +1,74 @@
+Category: OpenMPI
+Source: https://docs.open-mpi.org/en/v5.0.x/tuning-apps/index.html
+
+
+
+
+
+
+
+
+11. Run-time operation and tuning MPI applications — Open MPI 5.0.x documentation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+11. Run-time operation and tuning MPI applications
+
+ View page source
+
+
+
+
+
+
+
+11. Run-time operation and tuning MPI applications
+Once your MPI application is running, there are many different
+components that can be tuned to affect behavior at run time.
+
+
+11.1. Environment variables set for MPI applications
+11.2. Networking support
+11.3. Running multi-threaded MPI applications
+11.4. Dynamically loading libmpi at runtime
+11.5. Calling fork(), system(), or popen() in MPI processes
+11.6. Fault tolerance
+11.7. Large Clusters
+11.8. Processor and memory affinity
+11.9. MPI-IO tuning options
+11.10. Tuning Collectives
+11.11. Benchmarking Open MPI applications
+11.12. Building heterogeneous MPI applications
+
+
+
+
+
+
+
+
+
+
+
+

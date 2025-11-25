@@ -1,3 +1,4 @@
+import Training from "./Training";
 import '@/App.css';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { Home, Server, MessageSquare, FileText, Activity } from 'lucide-react';
@@ -5,6 +6,7 @@ import { Home, Server, MessageSquare, FileText, Activity } from 'lucide-react';
 import Dashboard from './pages/Dashboard';
 import ChatInterface from './pages/ChatInterface';
 import ClusterManagement from './pages/ClusterManagement';
+import ClusterDetail from './pages/ClusterDetail';
 import DocumentManagement from './pages/DocumentManagement';
 
 const Navigation = () => {
@@ -47,8 +49,10 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/chat" element={<ChatInterface />} />
             <Route path="/clusters" element={<ClusterManagement />} />
+            <Route path="/clusters/:id" element={<ClusterDetail />} />
             <Route path="/documents" element={<DocumentManagement />} />
-          </Routes>
+                    <Route path="/training" element={<Training />} />
+        </Routes>
         </div>
       </BrowserRouter>
     </div>

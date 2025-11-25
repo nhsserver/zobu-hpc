@@ -13,35 +13,23 @@ from datetime import datetime, timezone
 import aiofiles
 
 # Import custom modules (temporarily disabled for disk space)
-# from ssh_manager import ssh_manager
-# from ollama_client import ollama_client
-# from rag_engine import rag_engine
-# from document_processor import document_processor
+# from ssh_manager import ssh_manager  # Geçici kapalı
+from ollama_client import ollama_client
+from rag_engine import rag_engine
+from document_processor import document_processor
+from dotenv import load_dotenv
+from starlette.middleware.cors import CORSMiddleware
+from motor.motor_asyncio import AsyncIOMotorClient
+import os
+import logging
+from pathlib import Path
 
-# Placeholder implementations
-class PlaceholderSSH:
-    async def connect(self, *args, **kwargs): return False
-    async def execute_command(self, *args, **kwargs): return {"success": False, "error": "SSH module not loaded"}
-    async def discover_hardware(self, *args, **kwargs): return {}
-    def disconnect(self, *args, **kwargs): pass
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / '.env')  # ← Bu satırı ekleyebilirsiniz
 
-class PlaceholderOllama:
-    async def generate(self, *args, **kwargs): return "Ollama not configured yet. Please install: bash /app/scripts/install_ollama.sh"
-    async def check_status(self): return False
-    async def list_models(self): return []
-
-class PlaceholderRAG:
-    async def add_document(self, *args, **kwargs): return True
-    async def search(self, *args, **kwargs): return []
-    async def get_stats(self): return {"total_chunks": 0, "collection_name": "Not loaded"}
-
-class PlaceholderDoc:
-    async def process_document(self, *args, **kwargs): return "Document processing not available"
-
-ssh_manager = PlaceholderSSH()
-ollama_client = PlaceholderOllama()
-rag_engine = PlaceholderRAG()
-document_processor = PlaceholderDoc()
+# Custom modüller
+# from ssh_manager import ssh_manager  # Geçici kapalı
+from ollama_client import ollama_client
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -230,7 +218,7 @@ async def upload_document(file: UploadFile = File(...), description: str = Form(
     """Upload HPC documentation"""
     try:
         # Save file
-        upload_dir = Path("/app/backend/uploads")
+        upload_dir = Path(ROOT_DIR) / "uploads"
         upload_dir.mkdir(exist_ok=True)
         
         file_path = upload_dir / file.filename
@@ -322,6 +310,48 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# Startup: MongoDB belgelerini RAG ile senkronize et
+# @app.on_event("startup")  # Kapalı
+# async def startup_sync_documents():
+    #     """MongoDB belgelerini RAG ile başlangıçta senkronize et"""
+    #     try:
+    #         docs_in_db = await db.documents.count_documents({})
+    #         rag_stats = await rag_engine.get_stats()
+    #         rag_count = rag_stats.get("total_chunks", 0)
+        
+    #         logger.info(f"Startup: MongoDB={docs_in_db} docs, RAG={rag_count} chunks")
+        
+        # Eğer RAG boş ve MongoDB'de belge varsa tekrar senkronize et
+    #         if docs_in_db > 0 and rag_count == 0:
+    #             logger.info("RAG boş, MongoDB'den yeniden senkronizasyon yapılıyor...")
+    #             documents = await db.documents.find({}, {"_id": 0}).to_list(1000)
+            
+    #             upload_dir = Path(ROOT_DIR) / "uploads"
+    #             for doc in documents:
+    #                 doc_id = doc.get("id")
+    #                 filename = doc.get("filename")
+    #                 file_path = upload_dir / filename
+                
+    #                 if file_path.exists():
+    #                     try:
+    #                         async with aiofiles.open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+    #                             content_text = await f.read()
+                        
+    #                         await rag_engine.add_document(
+    #                             doc_id,
+    #                             content_text,
+    #                             {"filename": filename, "description": doc.get("metadata", {}).get("description", "")}
+    #                         )
+    #                         logger.info(f"Yeniden senkronize edildi: {filename}")
+    #                     except Exception as e:
+    #                         logger.warning(f"{filename} için yeniden senkronizasyon başarısız: {e}")
+            
+    #             logger.info("Yeniden senkronizasyon tamamlandı!")
+    #     except Exception as e:
+    #         logger.error(f"Startup sync hatası: {e}")
+
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

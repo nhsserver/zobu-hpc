@@ -1,0 +1,1137 @@
+Source: https://slurm.schedmd.com/sinfo.html
+
+
+
+
+
+
+Slurm Workload Manager - sinfo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Slurm Workload Manager
+
+
+
+
+SchedMD
+
+
+
+
+
+Navigation
+
+Slurm Workload Manager
+Version 25.11
+
+
+
+About
+
+Overview
+Release Notes
+
+
+
+Using
+
+Documentation
+FAQ
+Publications
+
+
+
+Installing
+
+Download
+Related Software
+Installation Guide
+
+
+
+Getting Help
+
+Mailing Lists
+Support and Training
+Troubleshooting
+
+
+
+
+
+
+
+
+
+
+
+
+
+sinfo
+Section: Slurm Commands (1)Updated: Slurm CommandsIndex
+
+ 
+NAME
+sinfo - View information about Slurm nodes and partitions.
+
+ 
+SYNOPSIS
+sinfo [OPTIONS...]
+ 
+DESCRIPTION
+sinfo is used to view partition and node information for a
+system running Slurm.
+
+ 
+OPTIONS
+
+
+-a, --allDisplay information about all partitions. This causes information to be
+displayed about partitions that are configured as hidden and partitions that
+are unavailable to the user's group.
+
+
+-M, --clusters=<string>Clusters to issue commands to. Multiple cluster names may be comma separated.
+A value of 'all' will query all clusters.
+Note that the slurmdbd must be up for this option to work properly, unless
+running in a federation with either FederationParameters=fed_display
+configured or the --federation option set.
+This option implicitly sets the --local option.
+
+
+-d, --deadOnly show nodes that have unexpectedly stopped responding. This may not show
+nodes in a POWERED_DOWN state since they are expected to be down.
+
+
+-e, --exactIf set, do not group node information on multiple nodes unless
+their configurations to be reported are identical. Otherwise
+cpu count, memory size, and disk space for nodes will be listed
+with the minimum value followed by a "+" for nodes with the
+same partition and state (e.g. "250+").
+
+
+--federationShow all partitions from the federation if a member of one.
+
+
+-F, --futureReport nodes in FUTURE state.
+
+
+-o, --format=<output_format>Specify the information to be displayed using an sinfo
+format string.
+If the command is executed in a federated cluster environment and information
+about more than one cluster is to be displayed and the -h, --noheader
+option is used, then the cluster name will be displayed before the default
+output formats shown below.
+Format strings transparently used by sinfo when running with various
+options are:
+
+
+
+default
+
+"%#P %.5a %.10l %.6D %.6t %N"
+
+
+--summarize
+
+"%#P %.5a %.10l %.16F  %N"
+
+
+--long
+
+"%#P %.5a %.10l %.10s %.4r %.8h %.10g %.6D %.11T %.11i %N"
+
+
+--Node
+
+"%#N %.6D %#P %6t"
+
+
+--long --Node
+
+"%#N %.6D %#P %.11T %.4c %.8z %.6m %.8d %.6w %.8f %20E"
+
+
+--list-reasons
+
+"%20E %9u %19H %N"
+
+
+--long --list-reasons
+
+"%20E %12U %19H %6t %N"
+
+
+
+
+In the above format strings, the use of "#" represents the
+maximum length of any partition name or node list to be printed.
+A pass is made over the records to be printed to establish the size in order
+to align the sinfo output, then a second pass is made over the records to
+print them.
+Note that the literal character "#" itself is not a valid field length
+specification, but is only used to document this behavior.
+
+The format of each field is "%[[.]size]type[suffix]"
+
+
+
+sizeMinimum field size. If no size is specified, whatever is needed to print the
+information will be used.
+
+
+.Indicates the output should be right justified and size must be specified.
+By default output is left justified.
+
+
+suffixArbitrary string to append to the end of the field.
+
+
+
+
+Valid type specifications include:
+
+
+
+%allPrint all fields available for this data type with a vertical bar separating
+each field.
+
+
+%aState/availability of a partition.
+
+
+%ANumber of nodes by state in the format "allocated/idle".
+Do not use this with a node state option ("%t" or "%T") or
+the different node states will be placed on separate lines.
+
+
+%bFeatures currently active on the nodes, also see %f.
+
+
+%BThe max number of CPUs per node available to jobs in the partition.
+
+
+%cNumber of CPUs per node.
+
+
+%CNumber of CPUs by state in the format
+"allocated/idle/other/total". Do not use this with a node
+state option ("%t" or "%T") or the different node states will
+be placed on separate lines.
+
+
+%dSize of temporary disk space per node in megabytes.
+
+
+%DNumber of nodes.
+
+
+%eThe total memory, in MB, currently free on the node as reported by the OS. This
+value is for informational use only and is not used for scheduling.
+
+
+%EThe reason a node is unavailable (down, drained, or draining states).
+
+
+%fFeatures available the nodes, also see %b.
+
+
+%FNumber of nodes by state in the format
+"allocated/idle/other/total". Note the use of this format option with a node
+state format option ("%t" or "%T") will result in the different node states
+being be reported on separate lines.
+
+
+%gGroups which may use the nodes.
+
+
+%GGeneric resources (gres) associated with the nodes.
+
+
+%hPrint the OverSubscribe setting for the partition.
+
+
+%HPrint the timestamp of the reason a node is unavailable.
+
+
+%iIf a node is in an advanced reservation print the name of that reservation.
+
+
+%IPartition job priority weighting factor.
+
+
+%lMaximum time for any job in the format "days-hours:minutes:seconds"
+
+
+%LDefault time for any job in the format "days-hours:minutes:seconds"
+
+
+%mSize of memory per node in megabytes.
+
+
+%MPreemptionMode.
+
+
+%nList of node hostnames.
+
+
+%NList of node names.
+
+
+%oList of node communication addresses.
+
+
+%OCPU load of a node as reported by the OS.
+
+
+%pPartition scheduling tier priority.
+
+
+%PPartition name followed by "*" for the default partition, also see %R.
+
+
+%rOnly user root may initiate jobs, "yes" or "no".
+
+
+%RPartition name, also see %P.
+
+
+%sMaximum job size in nodes.
+
+
+%SAllowed allocating nodes.
+
+
+%tState of nodes, compact form.
+
+
+%TState of nodes, extended form.
+
+
+%uPrint the user name of who set the reason a node is unavailable.
+
+
+%UPrint the user name and uid of who set the reason a node is unavailable.
+
+
+%vPrint the running slurmd version. If reporting on a node list, print the
+version of the first node in the list.
+
+
+%VPrint the cluster name if running in a federation.
+
+
+%wScheduling weight of the nodes.
+
+
+%XNumber of sockets per node.
+
+
+%YNumber of cores per socket.
+
+
+%ZNumber of threads per core.
+
+
+%zExtended processor information: number of sockets, cores, threads (S:C:T) per node.
+
+
+
+
+-O, --Format=<output_format>Specify the information to be displayed.
+Also see the -o <output_format>, --format=<output_format>
+option (which supports greater flexibility in formatting, but
+does not support access to all fields because we ran out of letters).
+Requests a comma separated list of job information to be displayed.
+
+The format of each field is "type[:[.][size][suffix]]"
+
+
+
+sizeThe maximum field size.
+If no size is specified, 20 characters will be allocated to print the information.
+
+
+.Indicates the output should be right justified and size must be specified.
+By default, output is left justified.
+
+
+suffixArbitrary string to append to the end of the field.
+
+
+
+
+Valid type specifications include:
+
+
+
+AllPrint all fields available in the -o format for this data type with a
+vertical bar separating each field.
+
+
+AllocMemPrints the amount of allocated memory on a node.
+
+
+AllocNodesAllowed allocating nodes.
+
+
+AvailableState/availability of a partition.
+
+
+ClusterPrint the cluster name if running in a federation.
+
+
+CommentComment. (Arbitrary descriptive string)
+
+
+CoresNumber of cores per socket.
+
+
+CPUsNumber of CPUs per node.
+
+
+CPUsLoadCPU load of a node as reported by the OS.
+
+
+CPUsStateNumber of CPUs by state in the format
+"allocated/idle/other/total". Do not use this with a node
+state option ("%t" or "%T") or the different node states will
+be placed on separate lines.
+
+
+DefaultTimeDefault time for any job in the format "days-hours:minutes:seconds".
+
+
+DiskSize of temporary disk space per node in megabytes.
+
+
+ExtraArbitrary string on the node.
+
+
+FeaturesFeatures available on the nodes. Also see features_act.
+
+
+features_actFeatures currently active on the nodes. Also see features.
+
+
+FreeMemThe total memory, in MB, currently free on the node as reported by the OS. This
+value is for informational use only and is not used for scheduling.
+
+
+GresGeneric resources (gres) associated with the nodes.
+
+
+GresUsedGeneric resources (gres) currently in use on the nodes.
+
+
+GroupsGroups which may use the nodes.
+
+
+MaxCPUsPerNodeThe max number of CPUs per node available to jobs in the partition.
+
+
+MemorySize of memory per node in megabytes.
+
+
+NodeAddrList of node communication addresses.
+
+
+NodeAINumber of nodes by state in the format "allocated/idle".
+Do not use this with a node state option ("%t" or "%T") or
+the different node states will be placed on separate lines.
+
+
+NodeAIOTNumber of nodes by state in the format
+"allocated/idle/other/total". Do not use this with a node
+state option ("%t" or "%T") or the different node states will
+be placed on separate lines.
+
+
+NodeHostList of node hostnames.
+
+
+NodeListList of node names.
+
+
+NodesNumber of nodes.
+
+
+OverSubscribeWhether jobs may oversubscribe compute resources (e.g. CPUs).
+
+
+PartitionPartition name followed by "*" for the default partition, also see %R.
+
+
+PartitionNamePartition name, also see %P.
+
+
+PortNode TCP port.
+
+
+PreemptModePreemption mode.
+
+
+PriorityJobFactorPartition factor used by priority/multifactor plugin in calculating job priority.
+
+
+PriorityTier or PriorityPartition scheduling tier priority.
+
+
+ReasonThe reason a node is unavailable (down, drained, or draining states).
+
+
+RootOnly user root may initiate jobs, "yes" or "no".
+
+
+SizeMaximum job size in nodes.
+
+
+SocketCoreThreadExtended processor information: number of sockets, cores, threads (S:C:T) per node.
+
+
+SocketsNumber of sockets per node.
+
+
+StateCompactState of nodes, compact form.
+
+
+StateLongState of nodes, extended form.
+
+
+StateCompleteState of nodes, including all node state flags. e.g. "idle+cloud+power"
+
+
+ThreadsNumber of threads per core.
+
+
+TimeMaximum time for any job in the format "days-hours:minutes:seconds".
+
+
+TimeStampPrint the timestamp of the reason a node is unavailable.
+
+
+UserPrint the user name of who set the reason a node is unavailable.
+
+
+UserLongPrint the user name and uid of who set the reason a node is unavailable.
+
+
+VersionPrint the running slurmd version. If reporting on a node list, print the
+version of the first node in the list.
+
+
+WeightScheduling weight of the nodes.
+
+
+
+
+--helpPrint a message describing all sinfo options.
+
+
+--hideDo not display information about hidden partitions. Partitions
+that are configured as hidden or are not available to the user's group
+will not be displayed. This is the default behavior.
+
+
+-i, --iterate=<seconds>Print the state on a periodic basis.
+Sleep for the indicated number of seconds between reports.
+By default prints a time stamp with the header.
+
+
+--json, --json=list, --json=<data_parser>Dump information as JSON using the default data_parser plugin or explicit
+data_parser with parameters. All information is dumped, even if it would
+normally not be. Sorting and formatting arguments passed to other options are
+ignored; however, most filtering arguments are still used.
+
+
+-R, --list-reasonsList reasons nodes are in the down, drained, fail or failing state.
+When nodes are in these states Slurm supports the inclusion
+of a "reason" string by an administrator.
+This option will display the first 20 characters of the reason
+field and list of nodes with that reason for all nodes that are,
+by default, down, drained, draining or failing.
+This option may be used with other node filtering options
+(e.g. -r, -d, -t, -n),
+however, combinations of these options that result in a
+list of nodes that are not down or drained or failing will
+not produce any output.
+When used with -l the output additionally includes
+the current node state.
+
+
+--localShow only jobs local to this cluster. Ignore other clusters in this federation
+(if any). Overrides --federation.
+
+
+-l, --longPrint more detailed information.
+This is ignored if the --format option is specified.
+
+
+--noconvertDon't convert units from their original type (e.g. 2048M won't be converted to
+2G).
+
+
+-N, --NodePrint information in a node-oriented format with one line per node
+and partition. That is, if a node belongs to more than one partition, then one
+line for each node-partition pair will be shown.
+If --partition is also specified, then only one line per node in this
+partition is shown.
+The default is to print information in a partition-oriented format.
+This is ignored if the --format option is specified.
+
+
+-n, --nodes=<nodes>Print information about the specified node(s).
+Multiple nodes may be comma separated or expressed using a
+node range expression (e.g. "linux[00-17]")
+Limiting the query to just the relevant nodes can measurably improve the
+performance of the command for large clusters.
+
+
+-h, --noheaderDo not print a header on the output.
+
+
+-p, --partition=<partition>Print information about the node(s) in the specified partition(s).
+Multiple partitions are separated by commas.
+
+
+-T, --reservationOnly display information about Slurm reservations.
+
+NOTE: This option causes sinfo to ignore most other options,
+which are focused on partition and node information.
+
+
+-r, --respondingExclude any nodes that have unexpectedly stopped responding. This is the
+opposite of --dead.
+
+
+-S, --sort=<sort_list>Specification of the order in which records should be reported.
+This uses the same field specification as the <output_format>.
+Multiple sorts may be performed by listing multiple sort fields
+separated by commas. The field specifications may be preceded
+by "+" or "-" for ascending (default) and descending order
+respectively. The partition field specification, "P", may be
+preceded by a "#" to report partitions in the same order that
+they appear in Slurm's configuration file, slurm.conf.
+For example, a sort value of "+P,-m" requests that records
+be printed in order of increasing partition name and within a
+partition by decreasing memory size. The default value of sort
+is "#P,-t" (partitions ordered as configured then decreasing
+node state). If the --Node option is selected, the
+default sort value is "N" (increasing node name).
+
+
+-t, --states=<states>List nodes only having the given state(s). Multiple states
+may be comma separated and the comparison is case insensitive.
+If the states are separated by '+', then the nodes must be in all states.
+The state can be prefixed with '~' which will invert the result of match.
+Possible values include (case insensitive): ALLOC, ALLOCATED, BLOCKED, CLOUD,
+COMP, COMPLETING, DOWN, DRAIN (for node in DRAINING or DRAINED
+states), DRAINED, DRAINING, FAIL, FUTURE, FUTR,
+IDLE, MAINT, MIX, MIXED, NO_RESPOND, NPC, PERFCTRS, PLANNED,
+POWER_DOWN, POWERING_DOWN, POWERED_DOWN, POWERING_UP, REBOOT_ISSUED,
+REBOOT_REQUESTED, RESV, RESERVED, UNK, and UNKNOWN.
+By default nodes in the specified state are reported whether
+they are responding or not.
+The --dead and --responding options may be
+used to filter nodes by the corresponding flag.
+
+
+-s, --summarizeList only a partition state summary with no node state details.
+This is ignored if the --format option is specified.
+
+
+--usagePrint a brief message listing the sinfo options.
+
+
+-v, --verboseProvide detailed event logging through program execution.
+
+
+-V, --versionPrint version information and exit.
+
+
+--yaml, --yaml=list, --yaml=<data_parser>Dump information as YAML using the default data_parser plugin or explicit
+data_parser with parameters. All information is dumped, even if it would
+normally not be. Sorting and formatting arguments passed to other options are
+ignored; however, most filtering arguments are still used.
+
+
+
+ 
+OUTPUT FIELD DESCRIPTIONS
+
+
+AVAILPartition state. Can be either up, down, drain, or inact
+(for INACTIVE). See the partition definition's State parameter in the
+slurm.conf(5) man page for more information.
+
+
+CPUSCount of CPUs (processors) on these nodes.
+
+
+S:C:TCount of sockets (S), cores (C), and threads (T) on these nodes.
+
+
+SOCKETSCount of sockets on these nodes.
+
+
+CORESCount of cores on these nodes.
+
+
+THREADSCount of threads on these nodes.
+
+
+GROUPSResource allocations in this partition are restricted to the
+named groups. all indicates that all groups may use
+this partition.
+
+
+JOB_SIZEMinimum and maximum node count that can be allocated to any
+user job. A single number indicates the minimum and maximum
+node count are the same. infinite is used to identify
+partitions without a maximum node count.
+
+
+TIMELIMITMaximum time limit for any user job in
+days-hours:minutes:seconds. infinite is used to identify
+partitions without a job time limit.
+
+
+MEMORYSize of real memory in megabytes on these nodes.
+
+
+NODELISTNames of nodes associated with this particular configuration.
+
+
+NODESCount of nodes with this particular configuration.
+
+
+NODES(A/I)Count of nodes with this particular configuration by node
+state in the form "allocated/idle".
+
+
+NODES(A/I/O/T)Count of nodes with this particular configuration by node
+state in the form "allocated/idle/other/total".
+
+
+PARTITIONName of a partition. Note that the suffix "*" identifies the
+default partition.
+
+
+PORTLocal TCP port used by slurmd on the node.
+
+
+ROOTIs the ability to allocate resources in this partition
+restricted to user root, yes or no.
+
+
+OVERSUBSCRIBEWhether jobs allocated resources in this partition can/will oversubscribe
+those compute resources (e.g. CPUs).
+NO indicates resources are never oversubscribed.
+EXCLUSIVE indicates whole nodes are dedicated to jobs
+(equivalent to srun --exclusive option, may be used even
+with select/cons_tres managing individual processors).
+FORCE indicates resources are always available to be oversubscribed.
+YES indicates resource may be oversubscribed, if requested by the job's
+resource allocation.
+
+NOTE: If OverSubscribe is set to FORCE or YES,
+the OversubScribe value will be appended to the output.
+
+
+STATEState of the nodes.
+Possible states include: allocated, blocked, completing, down,
+drained, draining, fail, failing, future, idle, maint, mixed,
+perfctrs, planned, power_down, power_up, reserved, and unknown.
+Their abbreviated forms are: alloc, block, comp, down, drain, drng,
+fail, failg, futr, idle, maint, mix, npc, plnd, pow_dn, pow_up, resv,
+and unk respectively.
+
+NOTE: The suffix "*" identifies nodes that are presently
+not responding.
+
+
+TMP_DISKSize of temporary disk space in megabytes on these nodes.
+
+
+
+ 
+NODE STATE CODES
+
+
+Node state codes are shortened as required for the field size.
+These node states may be followed by a special character to identify
+state flags associated with the node.
+The following node suffixes and states are used:
+
+
+*The node is presently not responding and will not be allocated
+any new work. If the node remains non-responsive, it will
+be placed in the DOWN state (except in the case of
+COMPLETING, DRAINED, DRAINING,
+FAIL, FAILING nodes).
+
+
+~The node is presently in powered off.
+
+
+#The node is presently being powered up or configured.
+
+
+!The node is pending power down.
+
+
+%The node is presently being powered down.
+
+
+$The node is currently in a reservation with a flag value of "maintenance".
+
+
+@The node is pending reboot.
+
+
+^The node reboot was issued.
+
+
+-The node is planned by the backfill scheduler for a higher priority job.
+
+
+ALLOCATEDThe node has been allocated to one or more jobs.
+
+
+ALLOCATED+The node is allocated to one or more active jobs plus
+one or more jobs are in the process of COMPLETING.
+
+
+BLOCKEDThe node has been blocked by exclusive topo job.
+
+
+COMPLETINGAll jobs associated with this node are in the process of
+COMPLETING. This node state will be removed when
+all of the job's processes have terminated and the Slurm
+epilog program (if any) has terminated. See the Epilog
+parameter description in the slurm.conf(5) man page for
+more information.
+
+
+DOWNThe node is unavailable for use. Slurm can automatically
+place nodes in this state if some failure occurs. System
+administrators may also explicitly place nodes in this state. If
+a node resumes normal operation, Slurm can automatically
+return it to service. See the ReturnToService
+and SlurmdTimeout parameter descriptions in the
+slurm.conf(5) man page for more information.
+
+
+DRAINEDThe node is unavailable for use per system administrator
+request. See the update node command in the
+scontrol(1) man page or the slurm.conf(5) man page
+for more information.
+
+
+DRAININGThe node is currently allocated a job, but will not be allocated
+additional jobs. The node state will be changed to state
+DRAINED when the last job on it completes. Nodes enter
+this state per system administrator request. See the update
+node command in the scontrol(1) man page or the
+slurm.conf(5) man page for more information.
+
+
+FAILThe node is expected to fail soon and is unavailable for
+use per system administrator request.
+See the update node command in the scontrol(1)
+man page or the slurm.conf(5) man page for more information.
+
+
+FAILINGThe node is currently executing a job, but is expected to fail
+soon and is unavailable for use per system administrator request.
+See the update node command in the scontrol(1)
+man page or the slurm.conf(5) man page for more information.
+
+
+FUTUREThe node is currently not fully configured, but expected to be available at
+some point in the indefinite future for use.
+
+
+IDLEThe node is not allocated to any jobs and is available for use.
+
+
+INVALThe node did not register correctly with the controller. This happens when
+a node registers with less resources than configured in the slurm.conf file.
+The node will clear from this state with a valid registration (i.e. a slurmd
+restart is required).
+
+
+MAINTThe node is currently in a reservation with a flag value of "maintenance".
+
+
+REBOOT_ISSUEDA reboot request has been sent to the agent configured to handle this request.
+
+
+REBOOT_REQUESTEDA request to reboot this node has been made, but hasn't been handled yet.
+
+
+MIXEDThe node has some of its CPUs ALLOCATED while others are IDLE.
+Or the node has a suspended job allocated to some of its TRES (e.g. memory).
+
+
+PERFCTRS (NPC)Network Performance Counters associated with this node are in use, rendering
+this node as not usable for any other jobs
+
+
+PLANNEDThe node is planned by the backfill scheduler for a higher priority job.
+
+
+POWER_DOWNThe node is pending power down.
+
+
+POWERED_DOWNThe node is currently powered down and not capable of running any jobs.
+
+
+POWERING_DOWNThe node is in the process of powering down and not capable of running any jobs.
+
+
+POWERING_UPThe node is in the process of being powered up.
+
+
+RESERVEDThe node is in an advanced reservation and not generally available.
+
+
+UNKNOWNThe Slurm controller has just started and the node's state
+has not yet been determined.
+
+
+
+ 
+PERFORMANCE
+
+
+Executing sinfo sends a remote procedure call to slurmctld. If
+enough calls from sinfo or other Slurm client commands that send remote
+procedure calls to the slurmctld daemon come in at once, it can result in
+a degradation of performance of the slurmctld daemon, possibly resulting
+in a denial of service.
+
+
+Do not run sinfo or other Slurm client commands that send remote procedure
+calls to slurmctld from loops in shell scripts or other programs. Ensure
+that programs limit calls to sinfo to the minimum necessary for the
+information you are trying to gather.
+
+ 
+ENVIRONMENT VARIABLES
+
+
+Some sinfo options may
+be set via environment variables. These environment variables,
+along with their corresponding options, are listed below.
+NOTE: Command line options will always override these settings.
+
+
+SINFO_ALLSame as -a, --all
+
+
+SINFO_FEDERATIONSame as --federation
+
+
+SCONTROL_FUTURE-F, --future
+
+
+SINFO_FORMATSame as -o <output_format>, --format=<output_format>
+
+
+SINFO_LOCALSame as --local
+
+
+SINFO_PARTITIONSame as -p <partition>, --partition=<partition>
+
+
+SINFO_SORTSame as -S <sort>, --sort=<sort>
+
+
+SLURM_CLUSTERSSame as --clusters
+
+
+SLURM_CONFThe location of the Slurm configuration file.
+
+
+SLURM_DEBUG_FLAGSSpecify debug flags for sinfo to use. See DebugFlags in the
+slurm.conf(5) man page for a full list of flags. The environment
+variable takes precedence over the setting in the slurm.conf.
+
+
+SLURM_JSONControl JSON serialization:
+
+
+
+compactOutput JSON as compact as possible.
+
+
+prettyOutput JSON in pretty format to make it more readable.
+
+
+
+
+SLURM_TIME_FORMATSpecify the format used to report time stamps. A value of standard, the
+default value, generates output in the form "year-month-dateThour:minute:second".
+A value of relative returns only "hour:minute:second" if the current day.
+For other dates in the current year it prints the "hour:minute" preceded by
+"Tomorr" (tomorrow), "Ystday" (yesterday), the name of the day for the coming
+week (e.g. "Mon", "Tue", etc.), otherwise the date (e.g. "25 Apr").
+For other years it returns a date month and year without a time (e.g.
+"6 Jun 2012"). All of the time stamps use a 24 hour format.
+
+A valid strftime() format can also be specified. For example, a value of
+"%a %T" will report the day of the week and a time stamp (e.g. "Mon 12:34:56").
+
+
+SLURM_YAMLControl YAML serialization:
+
+
+
+compact Output YAML as compact as possible.
+
+pretty Output YAML in pretty format to make it more readable.
+
+
+
+
+
+
+ 
+EXAMPLES
+
+
+Report basic node and partition configurations:
+
+
+$ sinfo
+PARTITION AVAIL TIMELIMIT NODES STATE  NODELIST
+batch     up     infinite     2 alloc  adev[8-9]
+batch     up     infinite     6 idle   adev[10-15]
+debug*    up        30:00     8 idle   adev[0-7]
+
+
+Report partition summary information:
+
+
+$ sinfo -s
+PARTITION AVAIL TIMELIMIT NODES(A/I/O/T) NODELIST
+batch     up     infinite 2/6/0/8        adev[8-15]
+debug*    up        30:00 0/8/0/8        adev[0-7]
+
+
+Report more complete information about the partition debug:
+
+
+$ sinfo --long --partition=debug
+PARTITION AVAIL TIMELIMIT JOB_SIZE ROOT OVERSUBS GROUPS NODES STATE NODELIST
+debug*    up        30:00        8 no   no       all        8 idle  dev[0-7]
+
+
+Report only those nodes that are in state DRAINED:
+
+
+$ sinfo --states=drained
+PARTITION AVAIL NODES TIMELIMIT STATE  NODELIST
+debug*    up        2     30:00 drain  adev[6-7]
+
+
+Report node-oriented information with details and exact matches:
+
+
+$ sinfo -Nel
+NODELIST    NODES PARTITION STATE  CPUS MEMORY TMP_DISK WEIGHT FEATURES REASON
+adev[0-1]       2 debug*    idle      2   3448    38536     16 (null)   (null)
+adev[2,4-7]     5 debug*    idle      2   3384    38536     16 (null)   (null)
+adev3           1 debug*    idle      2   3394    38536     16 (null)   (null)
+adev[8-9]       2 batch     allocated 2    246    82306     16 (null)   (null)
+adev[10-15]     6 batch     idle      2    246    82306     16 (null)   (null)
+
+
+Report only down, drained and draining nodes and their reason field:
+
+
+$ sinfo -R
+REASON                              NODELIST
+Memory errors                       dev[0,5]
+Not Responding                      dev8
+
+
+
+ 
+COPYING
+Copyright (C) 2002-2007 The Regents of the University of California.
+Produced at Lawrence Livermore National Laboratory (cf, DISCLAIMER).
+
+
+Copyright (C) 2008-2009 Lawrence Livermore National Security.
+
+
+Copyright (C) 2010-2022 SchedMD LLC.
+
+
+This file is part of Slurm, a resource management program.
+For details, see <https://slurm.schedmd.com/>.
+
+
+Slurm is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free
+Software Foundation; either version 2 of the License, or (at your option)
+any later version.
+
+
+Slurm is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+details.
+
+ 
+SEE ALSO
+scontrol(1), squeue(1),
+slurm_load_ctl_conf (3), slurm_load_jobs (3),
+slurm_load_node (3),
+slurm_load_partitions (3),
+slurm_reconfigure (3), slurm_shutdown (3),
+slurm_update_job (3), slurm_update_node (3),
+slurm_update_partition (3),
+slurm.conf(5)
+
+
+ Index
+
+NAME
+SYNOPSIS
+DESCRIPTION
+OPTIONS
+OUTPUT FIELD DESCRIPTIONS
+NODE STATE CODES
+PERFORMANCE
+ENVIRONMENT VARIABLES
+EXAMPLES
+COPYING
+SEE ALSO
+
+
+This document was created by
+man2html using the manual pages.
+Time: 16:41:55 GMT, November 06, 2025
+			 
+ 
+ 
+ 
+
+

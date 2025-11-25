@@ -1,0 +1,97 @@
+Category: Benchmarks
+Source: https://www.top500.org/project/linpack/
+
+
+
+
+
+
+
+
+
+The Linpack Benchmark | TOP500
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Home »
+
+
+About »
+
+
+The Linpack Benchmark
+
+
+The Linpack Benchmark
+As a yardstick of performance we are using the `best' performance as measured by the LINPACK Benchmark. LINPACK was chosen because it is widely used and performance numbers are available for almost all relevant systems.
+The LINPACK Benchmark was introduced by Jack Dongarra. A detailed description and frequently asked questions can be found: http://www.netlib.org/utk/people/JackDongarra/faq-linpack.html
+A parallel implementation of the Linpack benchmark and instructions on how to run it can be found at http://www.netlib.org/benchmark/hpl/.
+The benchmark used in the LINPACK Benchmark is to solve a dense system of linear equations. For the TOP500, we used that version of the benchmark that allows the user to scale the size of the problem and to optimize the software in order to achieve the best performance for a given machine. This performance does not reflect theoverall performance of a given system, as no single number ever can. It does, however, reflect the performance of a dedicated system for solving a dense system of linear equations. Since the problem is very regular, the performance achieved is quite high, and the performance numbers give a good correction of peak performance.
+By measuring the actual performance for different problem sizes n, a user can get not only the maximal achieved performance Rmax for the problem size Nmax but also the problem size N1/2 where half of the performance Rmax is achieved. These numbers together with the theoretical peak performance Rpeak are the numbers given in the TOP500. In an attempt to obtain uniformity across all computers in performance reporting, the algorithm used in solving the system of equations in the benchmark procedure must conform to LU factorization with partial pivoting. In particular, the operation count for the algorithm must be 2/3 n^3 + O(n^2) double precision floating point operations. This excludes the use of fast matrix multiplication algorithms (such as Strassen’s method), algorithms that compute a solution in a precision lower than full 64-bit floating-point arithmetic and then refine it iteratively, and methods that emulate floating-point arithmetic in software using integer arithmetic.
+
+
+
+
+TOP500
+Current List
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
